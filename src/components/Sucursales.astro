@@ -1,0 +1,35 @@
+---
+import Icono from './Icono.astro';
+import { sucursales } from '../data/sitio';
+---
+
+<section id="sucursales">
+  <h2>Visítanos o llámanos</h2>
+  <div class="dos">
+    {sucursales.map((s) => (
+      <article>
+        <h3>{s.nombre}</h3>
+        <a class="tel" href={`tel:+52${s.telefono.replace(/\D/g, '')}`}>{s.telefono}</a>
+        <address>{s.calle}<br />{s.ciudad}</address>
+        <p>{s.horario.map((h) => <span>{h}</span>)}</p>
+        <a class="correo" href={`mailto:${s.correo}`}><Icono nombre="correo" />{s.correo}</a>
+        <a class="boton" href={s.mapa} target="_blank" rel="noopener"><Icono nombre="mapa" />Cómo llegar<span class="oculto"> a {s.nombre}</span></a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { background: var(--acero); padding: clamp(48px, 7vw, 104px) var(--margen); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 5vw; margin-top: clamp(32px, 4vw, 60px); }
+  article { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  h3 { font-size: 28px; letter-spacing: -.01em; }
+  .tel { font-size: clamp(34px, 4.6vw, 68px); font-weight: 750; font-stretch: 108%; letter-spacing: -.03em; line-height: 1.1; text-decoration: none; white-space: nowrap; }
+  .tel, .correo { transition: color .2s; }
+  .tel:hover, .correo:hover { color: #04566b; }
+  address { font-style: normal; font-size: 19px; }
+  p span { display: block; }
+  .correo { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; text-decoration: none; font-weight: 650; min-height: 44px; }
+  .boton { margin-top: auto; }
+  @media (max-width: 760px) { .dos { grid-template-columns: 1fr; } }
+</style>

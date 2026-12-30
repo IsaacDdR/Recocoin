@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { sucursales } from '../data/sitio';
+
+interface Props { titulo: string; noindex?: boolean }
+const { titulo, noindex = false } = Astro.props;
+const descripcion =
+  'Distribución de refrigeración comercial, cocinas industriales, básculas, maquinaria y refacciones en toda la República Mexicana.';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imagen = new URL('/og-image.jpg', Astro.site).href;
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': sucursales.map((s) => ({
+    '@type': 'Store',
+    name: `Recocoin ${s.nombre}`,
+    url: Astro.site?.href,
+    image: imagen,
+    address: `${s.calle}, ${s.ciudad}`,
+    telephone: `+52 ${s.telefono}`,
+    email: s.correo,
+    hasMap: s.mapa,
+  })),
+};
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
+  </head>
+  <body>
+    <Encabezado />
+    <slot />
+    <Pie />
+  </body>
+</html>

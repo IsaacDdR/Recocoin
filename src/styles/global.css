@@ -1,0 +1,50 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  color-scheme: light;
+  --blanco: #fff;
+  --tinta: #06262f;
+  --tinta-suave: #47626b;
+  --frio: #0699bc; /* azul del logo */
+  --calor: #ff6b35;
+  --acero: #c3c7c9; /* gris del logo */
+  --linea: #d9dfe1;
+  --margen: max(16px, 4vw);
+  --barra: 76px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--barra); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 450 18px/1.5 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-stretch: 112%; font-weight: 750; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.2vw, 56px); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+/* Un solo botón: píldora de 54px. Variantes: calor (principal), claro (sobre foto u oscuro). */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px;
+  background: var(--tinta); color: var(--blanco);
+  font-weight: 650; font-size: 18px; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background .2s;
+}
+.boton:hover { background: #14505f; }
+.boton.calor { background: var(--calor); color: var(--tinta); }
+.boton.calor:hover { background: #ff8a5e; }
+.boton.claro { background: var(--blanco); color: var(--tinta); }
+.boton.claro:hover { background: #d5ebf1; }
+.icono { width: 21px; height: 21px; flex: none; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
