@@ -1,16 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-import vue from '@astrojs/vue';
-
-import tailwind from '@astrojs/tailwind';
-
-// https://astro.build/config
 export default defineConfig({
-  integrations: [vue(), tailwind()],
   output: 'static',
-  site: 'https://www.recocoind.com.mx', // Replace with your GitHub username
+  site: 'https://www.recocoind.com.mx',
   trailingSlash: 'always',
-  build: {
-    format: 'directory'
-  }
+  build: { format: 'directory' },
 });

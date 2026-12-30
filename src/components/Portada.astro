@@ -1,0 +1,65 @@
+---
+import Icono from './Icono.astro';
+import { Image } from 'astro:assets';
+import frio from '../assets/img/cocina-header-7.avif';
+import calor from '../assets/img/cocina-header-4.avif';
+import { WA_GENERAL } from '../data/sitio';
+---
+
+<section class="portada">
+  <div class="lados">
+    <a class="frio" href="#refrigeracion">
+      <Image src={frio} alt="Refrigerador de dos puertas iluminado en una cocina a oscuras" widths={[640, 1024, 1536]} sizes="(max-width: 700px) 100vw, 65vw" loading="eager" fetchpriority="high" />
+      <span>Refrigeración comercial <Icono nombre="flecha" /></span>
+    </a>
+    <a class="calor" href="#cocinas">
+      <Image src={calor} alt="Estufa industrial con ollas de cobre bajo luz cálida" widths={[640, 1024, 1600, 2200]} sizes="(max-width: 700px) 100vw, 65vw" loading="eager" />
+      <span>Cocinas industriales <Icono nombre="flecha" /></span>
+    </a>
+  </div>
+  <div class="texto">
+    <h1>El alto estándar a&nbsp;tu alcance</h1>
+    <div>
+      <p>Tu solución en refrigeración comercial y cocinas industriales. Calidad, precisión y rendimiento garantizados.</p>
+      <div class="acciones">
+      <a class="boton calor" href="#equipos">Ver equipos</a>
+      <a class="boton claro" href={WA_GENERAL} target="_blank" rel="noopener"><Icono nombre="whatsapp" />WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portada { position: relative; background: #050f14; color: var(--blanco); }
+  .lados { display: flex; height: min(calc(100svh - var(--barra)), 860px); min-height: 600px; }
+  .lados a { position: relative; flex: 1 1 0; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
+  .lados a:is(:hover, :focus-visible) { flex-grow: 1.35; }
+  .lados a:focus-visible { outline-offset: -6px; outline-color: var(--blanco); }
+  .lados img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frio img { object-position: 49% 40%; filter: brightness(1.35); }
+  .calor img { object-position: 62% 50%; }
+  .lados a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #050f14 8%, #050f14cc 32%, transparent 68%), linear-gradient(#050f14b3, transparent 24%); }
+  .lados span {
+    position: absolute; z-index: 1; top: 24px; left: var(--margen);
+    display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.15;
+    text-shadow: 0 1px 10px #000a;
+  }
+  .texto {
+    position: absolute; inset: auto 0 0; z-index: 2; pointer-events: none;
+    padding: 0 var(--margen) clamp(28px, 4vw, 56px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px calc(2 * var(--margen)); align-items: end;
+  }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .acciones .boton { pointer-events: auto; }
+  h1 { font-size: clamp(42px, 6.6vw, 104px); line-height: .96; letter-spacing: -.035em; }
+  p { margin-bottom: 26px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.4; max-width: 40ch; }
+  @media (max-width: 900px) { .texto { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .lados { height: 420px; min-height: 0; }
+    .lados span { left: 16px; right: 12px; top: 18px; font-size: 18px; justify-content: space-between; align-items: flex-start; }
+    .acciones .boton { flex: 1 1 0; padding-inline: 16px; }
+    .lados a::after { background: linear-gradient(to top, #050f14, transparent 45%), linear-gradient(#050f14b3, transparent 30%); }
+    .texto { position: relative; margin-top: -72px; }
+  }
+  @media (max-width: 360px) { .lados span { font-size: 16px; gap: 4px; } .acciones .boton { font-size: 17px; } }
+</style>

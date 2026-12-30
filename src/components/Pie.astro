@@ -1,0 +1,26 @@
+---
+import Icono from './Icono.astro';
+import { areas, WA_GENERAL } from '../data/sitio';
+---
+
+<footer>
+  <div class="cierre">
+    <p>¿No ves lo que buscas? Pregúntanos.</p>
+    <a class="boton calor" href={WA_GENERAL} target="_blank" rel="noopener"><Icono nombre="whatsapp" />Escribir por WhatsApp</a>
+  </div>
+  <nav aria-label="Áreas de negocio">
+    {areas.map((a) => <a href={`/#${a.id}`}>{a.nombre}</a>)}
+  </nav>
+  <small>© {new Date().getFullYear()} Recocoin. Refrigeración comercial y cocinas industriales.</small>
+</footer>
+
+<style>
+  footer { background: var(--tinta); color: var(--blanco); padding: clamp(40px, 5vw, 72px) var(--margen) 32px; }
+  footer :focus-visible { outline-color: var(--blanco); }
+  .cierre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .cierre p { font-size: clamp(26px, 3vw, 40px); font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.1; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 32px 0 20px; }
+  nav a { padding-block: 10px; text-decoration: none; font-weight: 600; transition: color .2s; }
+  nav a:hover { color: #6fd0e6; }
+  small { font-size: 16px; color: #b9d3da; }
+</style>

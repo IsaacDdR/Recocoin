@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import chef from '../assets/img/cocina-header-8.avif';
+import { beneficios } from '../data/sitio';
+---
+
+<section id="nosotros">
+  <div class="foto">
+    <Image src={chef} alt="Cocinero flameando un sartén en una cocina profesional" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 50vw" />
+  </div>
+  <div class="texto">
+    <h2>Mexicanos especializados en frío y cocina</h2>
+    <p>Distribuimos refrigeración comercial y cocinas industriales. Brindamos soluciones personalizadas para negocios de todos los tamaños en toda la República Mexicana.</p>
+    <dl>
+      {beneficios.map((b) => <div><dt>{b.titulo}</dt><dd>{b.texto}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  section { display: grid; grid-template-columns: 1fr 1fr; background: var(--frio); }
+  .foto { position: relative; min-height: 380px; }
+  .foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .texto { padding: clamp(40px, 6vw, 96px) var(--margen) clamp(40px, 6vw, 96px) clamp(20px, 5vw, 80px); }
+  p { margin: 22px 0 32px; font-size: clamp(20px, 1.6vw, 23px); line-height: 1.4; font-weight: 500; max-width: 46ch; }
+  dl > div { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; padding-block: 12px; }
+  dt { font-weight: 750; font-size: 20px; line-height: 1.35; }
+  dd { font-weight: 500; }
+  @media (max-width: 1200px) { dl > div { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    section { grid-template-columns: 1fr; }
+    .texto { padding-left: var(--margen); }
+  }
+</style>
